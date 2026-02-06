@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>LifeDrop - Be a Hero. Donate Blood.</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+        <style>
+            :root {
+                --primary: #e74c3c;
+                --primary-dark: #c0392b;
+                --text: #2c3e50;
+                --light: #f8f9fa;
+                --gray: #95a5a6;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "Inter", sans-serif;
+                color: var(--text);
+                line-height: 1.6;
+            }
+
+            /* Navbar */
+            header {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                position: fixed;
+                top: 0;
+                width: 100%;
+                z-index: 1000;
+                box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            }
+            nav {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 1rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .logo {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: var(--primary);
+                text-decoration: none;
+            }
+            .logo span {
+                color: var(--text);
+            }
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+                align-items: center;
+            }
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text);
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+            .nav-links a:hover {
+                color: var(--primary);
+            }
+            .btn-primary {
+                background: var(--primary);
+                color: white;
+                padding: 0.7rem 1.5rem;
+                border-radius: 50px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.3s;
+            }
+            .btn-primary:hover {
+                background: var(--primary-dark);
+                transform: translateY(-2px);
+            }
+
+            /* Hero */
+            .hero {
+                background:
+                    linear-gradient(
+                        rgba(231, 76, 60, 0.9),
+                        rgba(192, 57, 43, 0.95)
+                    ),
+                    url("https://images.unsplash.com/photo-1576678927489-7f765b7f3c8e?ixlib=rb-4.0.3&auto=format&fit=crop&q=80")
+                        center/cover no-repeat;
+                color: white;
+                text-align: center;
+                padding: 180px 20px 120px;
+            }
+            .hero h1 {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+                font-weight: 700;
+            }
+            .hero p {
+                font-size: 1.4rem;
+                max-width: 700px;
+                margin: 0 auto 2rem;
+                opacity: 0.95;
+            }
+
+            /* Features */
+            .features {
+                padding: 100px 20px;
+                background: white;
+                text-align: center;
+            }
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+            .section-title {
+                font-size: 2.5rem;
+                margin-bottom: 4rem;
+                color: var(--text);
+            }
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 30px;
+            }
+            .feature-card {
+                background: var(--light);
+                padding: 40px 25px;
+                border-radius: 16px;
+                transition: all 0.4s;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            }
+            .feature-card:hover {
+                transform: translateY(-15px);
+                box-shadow: 0 20px 40px rgba(231, 76, 60, 0.15);
+            }
+            .feature-card .icon {
+                font-size: 4rem;
+                margin-bottom: 20px;
+            }
+            .feature-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+                color: var(--text);
+            }
+
+            /* Why Donate Section */
+            .why-donate {
+                background: linear-gradient(135deg, #fdfbfb, #f8f9fa);
+                padding: 120px 20px;
+                text-align: center;
+            }
+            .stats {
+                display: flex;
+                justify-content: center;
+                gap: 80px;
+                margin-top: 50px;
+                flex-wrap: wrap;
+            }
+            .stat-item h2 {
+                font-size: 4rem;
+                color: var(--primary);
+                font-weight: 700;
+            }
+            .stat-item p {
+                font-weight: 600;
+                color: var(--text);
+                margin-top: 8px;
+            }
+
+            /* CTA */
+            .cta {
+                background: var(--primary);
+                color: white;
+                text-align: center;
+                padding: 100px 20px;
+            }
+            .cta h2 {
+                font-size: 3rem;
+                margin-bottom: 20px;
+            }
+            .cta .btn-primary {
+                background: white;
+                color: var(--primary);
+                padding: 1rem 2.5rem;
+                font-size: 1.2rem;
+            }
+            .cta .btn-primary:hover {
+                background: #f1f1f1;
+            }
+
+            /* Footer */
+            footer {
+                background: #2c3e50;
+                color: white;
+                padding: 80px 20px 30px;
+                text-align: center;
+            }
+            .footer-links {
+                margin-bottom: 30px;
+            }
+            .footer-links a {
+                color: #bdc3c7;
+                margin: 0 15px;
+                text-decoration: none;
+            }
+            .social-icons {
+                margin: 30px 0;
+            }
+            .social-icons a {
+                font-size: 1.5rem;
+                margin: 0 15px;
+                color: #bdc3c7;
+                transition: color 0.3s;
+            }
+            .social-icons a:hover {
+                color: var(--primary);
+            }
+
+            @media (max-width: 768px) {
+                .hero h1 {
+                    font-size: 2.8rem;
+                }
+                .hero p {
+                    font-size: 1.2rem;
+                }
+                .stats {
+                    gap: 40px;
+                }
+                .stat-item h2 {
+                    font-size: 3rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Header / Navbar -->
+        <header>
+            <nav>
+                <a href="/" class="logo">Life<span>Drop</span></a>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#why">Why Donate</a>
+                    <a href="{{ url_for('view_requests') }}">Blood Requests</a>
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn-primary"
+                        >Become a Donor</a
+                    >
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Be a Hero.<br />Donate Blood.</h1>
+            <p>
+                Connecting life-savers with those in need across the nation —
+                one donation at a time.
+            </p>
+            <a
+                href="{{ url_for('signup') }}"
+                class="btn-primary"
+                style="font-size: 1.3rem; padding: 1rem 3rem"
+                >Start Saving Lives Today</a
+            >
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">How LifeDrop Works</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">🩸</div>
+                        <h3>Real-time Blood Requests</h3>
+                        <p>
+                            See urgent blood requests from hospitals and
+                            patients near you instantly.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">❤️</div>
+                        <h3>Easy Donation</h3>
+                        <p>
+                            Register once, get notified when your blood type is
+                            needed. Donate in minutes.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">👥</div>
+                        <h3>Strong Community</h3>
+                        <p>
+                            Join thousands of heroes who have collectively saved
+                            over 50,000+ lives.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🛡️</div>
+                        <h3>100% Secure & Verified</h3>
+                        <p>
+                            All donors and requests are verified. Your data and
+                            safety are our top priority.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Donate Blood -->
+        <section class="why-donate" id="why">
+            <div class="container">
+                <h2 class="section-title">Why Your Donation Matters</h2>
+                <p
+                    style="
+                        font-size: 1.3rem;
+                        max-width: 800px;
+                        margin: 0 auto 50px;
+                        color: #555;
+                    "
+                >
+                    Every single donation can save up to
+                    <strong>three lives</strong>. Blood cannot be manufactured —
+                    it can only come from generous donors like you.
+                </p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h2>3</h2>
+                        <p>Lives Saved Per Donation</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>20</h2>
+                        <p>Minutes to Donate</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>56</h2>
+                        <p>Days Until You Can Donate Again</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="cta">
+            <h2>Someone out there needs you right now.</h2>
+            <p style="font-size: 1.4rem; margin-bottom: 30px">
+                Join 50,000+ donors who have already made a difference.
+            </p>
+            <a href="{{ url_for('signup') }}" class="btn-primary"
+                >Register as a Donor Now</a
+            >
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                <p>&copy; 2025 LifeDrop. Every drop counts.</p>
+            </div>
+        </footer>
+    </body>
+</html>

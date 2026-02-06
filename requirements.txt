@@ -1,0 +1,9 @@
+Flask==3.0.0
+Werkzeug==3.0.0
+
+# AWS SDK
+boto3
+# CloudWatch logging removed: watchtower was here
+
+# Production WSGI server
+gunicorn
