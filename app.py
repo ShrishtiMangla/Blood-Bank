@@ -499,7 +499,11 @@ def index():
 def signup():
     if request.method == 'POST':
         account_type = request.form.get('account_type')  # '' or 'bloodbank'
-        hashed_password = generate_password_hash(request.form['password'])
+        hashed_password = generate_password_hash(
+            request.form['password'],
+            method="pbkdf2:sha256"
+        )
+
 
         # Generate a stable string ID for DynamoDB; we expose it to templates as _id
         user_id = str(uuid.uuid4())
